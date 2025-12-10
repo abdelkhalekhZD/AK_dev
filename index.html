@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>AK | Abdelkhaleq</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        /* Mobile-First Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.98);
+            backdrop-filter: blur(15px);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 0, 0, 0.3);
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            color: #ff0000;
+            font-family: 'Impact', sans-serif;
+            letter-spacing: -1px;
+        }
+        
+        .menu-btn {
+            background: none;
+            border: none;
+            color: #ff0000;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 5px;
+        }
+        
+        .nav-menu {
+            position: fixed;
+            top: 60px;
+            right: -100%;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.98);
+            backdrop-filter: blur(15px);
+            padding: 30px 20px;
+            transition: right 0.3s ease;
+            border-top: 1px solid rgba(255, 0, 0, 0.3);
+        }
+        
+        .nav-menu.active {
+            right: 0;
+        }
+        
+        .nav-menu a {
+            display: block;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .nav-menu a:active {
+            color: #ff0000;
+        }
+        
+        /* Hero Section - Mobile Optimized */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px 40px;
+            background: linear-gradient(180deg, #0a0a0a 0%, #1a0000 50%, #0a0a0a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(255,0,0,0.15) 0%, transparent 70%);
+            animation: pulse 6s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.7; }
+        }
+        
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            max-width: 100%;
+        }
+        
+        .hero-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(255,0,0,0.6));
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            font-family: 'Impact', sans-serif;
+            letter-spacing: -1px;
+            text-shadow: 0 0 20px rgba(255,0,0,0.5);
+            line-height: 1.1;
+        }
+        
+        .hero .subtitle {
+            font-size: 18px;
+            color: #ff3333;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+        
+        .hero .tagline {
+            font-size: 16px;
+            color: #aaa;
+            margin: 0 auto 35px;
+            line-height: 1.7;
+            padding: 0 10px;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding: 0 20px;
+        }
+        
+        .btn {
+            padding: 18px 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            border: 2px solid;
+            display: block;
+            text-align: center;
+            min-height: 56px;
+        }
+        
+        .btn-primary {
+            background: #ff0000;
+            color: #fff;
+            border-color: #ff0000;
+        }
+        
+        .btn-primary:active {
+            background: #cc0000;
+            transform: scale(0.98);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            border-color: #fff;
+        }
+        
+        .btn-secondary:active {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(0.98);
+        }
+        
+        /* Section Styling */
+        section {
+            padding: 60px 20px;
+        }
+        
+        .section-title {
+            font-size: 36px;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 40px;
+            font-family: 'Impact', sans-serif;
+            position: relative;
+            padding-bottom: 20px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: #ff0000;
+        }
+        
+        /* About Section */
+        .about {
+            background: #0f0f0f;
+        }
+        
+        .about-text {
+            margin-bottom: 40px;
+        }
+        
+        .about-text h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #ff0000;
+        }
+        
+        .about-text p {
+            font-size: 16px;
+            color: #ccc;
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .stat-card {
+            background: rgba(255,0,0,0.1);
+            border: 2px solid rgba(255,0,0,0.3);
+            padding: 25px 15px;
+            text-align: center;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:active {
+            transform: scale(0.95);
+            border-color: #ff0000;
+        }
+        
+        .stat-number {
+            font-size: 40px;
+            font-weight: 900;
+            color: #ff0000;
+            display: block;
+            margin-bottom: 8px;
+            font-family: 'Impact', sans-serif;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        
+        /* Values Section */
+        .values {
+            background: #0a0a0a;
+        }
+        
+        .values-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .value-card {
+            background: linear-gradient(135deg, rgba(255,0,0,0.05), rgba(255,0,0,0.1));
+            padding: 30px 20px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(255,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .value-card:active {
+            transform: scale(0.98);
+            border-color: #ff0000;
+        }
+        
+        .value-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+        
+        .value-card h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            color: #ff0000;
+            font-weight: 700;
+        }
+        
+        .value-card p {
+            color: #bbb;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(180deg, #0f0f0f 0%, #1a0000 100%);
+        }
+        
+        .contact-text {
+            font-size: 16px;
+            color: #ccc;
+            margin-bottom: 35px;
+            line-height: 1.7;
+            text-align: center;
+        }
+        
+        .social-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 20px 25px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            border: 2px solid;
+            min-height: 60px;
+        }
+        
+        .social-btn .icon {
+            font-size: 26px;
+        }
+        
+        .instagram {
+            background: linear-gradient(135deg, rgba(131, 58, 180, 0.2), rgba(253, 29, 29, 0.2));
+            border-color: #E1306C;
+            color: #fff;
+        }
+        
+        .instagram:active {
+            background: linear-gradient(135deg, rgba(131, 58, 180, 0.4), rgba(253, 29, 29, 0.4));
+            transform: scale(0.98);
+        }
+        
+        .whatsapp {
+            background: rgba(37, 211, 102, 0.2);
+            border-color: #25D366;
+            color: #fff;
+        }
+        
+        .whatsapp:active {
+            background: rgba(37, 211, 102, 0.4);
+            transform: scale(0.98);
+        }
+        
+        /* Footer */
+        .footer {
+            padding: 30px 20px;
+            background: #000;
+            text-align: center;
+            border-top: 1px solid rgba(255,0,0,0.2);
+        }
+        
+        .footer .logo {
+            margin-bottom: 15px;
+            font-size: 32px;
+        }
+        
+        .footer p {
+            color: #666;
+            font-size: 13px;
+        }
+        
+        /* Tablet & Desktop (min-width) */
+        @media (min-width: 768px) {
+            html {
+                font-size: 18px;
+            }
+            
+            .navbar {
+                padding: 20px 5%;
+            }
+            
+            .logo {
+                font-size: 32px;
+            }
+            
+            .menu-btn {
+                display: none;
+            }
+            
+            .nav-menu {
+                position: static;
+                display: flex;
+                gap: 30px;
+                padding: 0;
+                background: transparent;
+                border: none;
+            }
+            
+            .nav-menu a {
+                display: inline;
+                padding: 0;
+                border: none;
+                font-size: 14px;
+            }
+            
+            .nav-menu a:hover {
+                color: #ff0000;
+            }
+            
+            .hero {
+                padding: 100px 5%;
+            }
+            
+            .hero h1 {
+                font-size: 72px;
+            }
+            
+            .hero .subtitle {
+                font-size: 24px;
+            }
+            
+            .hero .tagline {
+                font-size: 18px;
+                max-width: 600px;
+            }
+            
+            .cta-buttons {
+                flex-direction: row;
+                justify-content: center;
+                padding: 0;
+            }
+            
+            .btn {
+                min-width: 200px;
+            }
+            
+            section {
+                padding: 80px 5%;
+            }
+            
+            .section-title {
+                font-size: 48px;
+                margin-bottom: 60px;
+            }
+            
+            .about-content {
+                max-width: 1000px;
+                margin: 0 auto;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 50px;
+                align-items: start;
+            }
+            
+            .values-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 25px;
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+            
+            .contact-content {
+                max-width: 600px;
+                margin: 0 auto;
+            }
+            
+            .social-buttons {
+                max-width: 500px;
+                margin: 0 auto;
+            }
+        }
+        
+        /* Large Desktop */
+        @media (min-width: 1200px) {
+            .hero h1 {
+                font-size: 96px;
+            }
+            
+            .section-title {
+                font-size: 56px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">AK</div>
+        <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+        <div class="nav-menu" id="navMenu">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#values">Values</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-icon">🥊</div>
+            <h1>ABDELKHALEQ</h1>
+            <p class="subtitle">ALWAYS KNOCKING</p>
+            <p class="tagline">Kickboxing athlete pushing limits, breaking barriers, and inspiring through dedication and discipline.</p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary">Get in Touch</a>
+                <a href="#about" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2 class="section-title">About AK</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>The Journey</h3>
+                <p>From the streets to the ring, kickboxing has shaped who I am. Every punch, every kick, every drop of sweat represents dedication to the craft.</p>
+                <p>Training isn't just physical—it's mental warfare. It's about pushing past limits you didn't know existed and finding strength in the struggle.</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Dedication</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">∞</span>
+                    <span class="stat-label">Potential</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">0</span>
+                    <span class="stat-label">Days Off</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">1</span>
+                    <span class="stat-label">Mission</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values" id="values">
+        <h2 class="section-title">Core Values</h2>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon">💪</div>
+                <h3>Train Hard</h3>
+                <p>Excellence demands relentless effort. Every session is an opportunity to grow stronger.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">🧠</div>
+                <h3>Fight Smart</h3>
+                <p>Strategy wins battles. Intelligence combined with power is unstoppable.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">🔥</div>
+                <h3>Never Quit</h3>
+                <p>Champions are made when no one is watching. Consistency is the key to greatness.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Let's Connect</h2>
+        <div class="contact-content">
+            <p class="contact-text">Ready to start your journey? Follow the grind, get inspired, or reach out directly. Let's build something great together.</p>
+            <div class="social-buttons">
+                <a href="https://www.instagram.com/a.khalek_dev" target="_blank" class="social-btn instagram">
+                    <span class="icon">📱</span>
+                    <span>Instagram</span>
+                </a>
+                <a href="https://wa.me/212718699021" target="_blank" class="social-btn whatsapp">
+                    <span class="icon">💬</span>
+                    <span>WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="logo">AK</div>
+        <p>&copy; 2026 Abdelkhaleq. Built Different.</p>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const navMenu = document.getElementById('navMenu');
+        
+        menuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+        
+        // Close menu when clicking a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!navMenu.contains(e.target) && !menuBtn.contains(e.target)) {
+                navMenu.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
